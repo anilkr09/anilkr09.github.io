@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anil Kumar — AI Engineer & Full-Stack Software Engineer</title>
+  <meta name="description" content="Portfolio of Anil Kumar, AI Engineer & Full-Stack Software Engineer in Bengaluru, India. Specializing in LLM Fine-tuning, Production RAG, Agentic AI, and Distributed Java/Spring Systems." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            surface: '#111827',
+            borderDark: '#1F2937',
+            accentEmerald: '#10B981',
+            accentSky: '#38BDF8',
+          },
+          boxShadow: {
+            'glow-emerald': '0 0 24px -6px rgba(16, 185, 129, 0.35)',
+            'glow-sky': '0 0 24px -6px rgba(56, 189, 248, 0.3)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Initialize theme before paint to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('ak-portfolio-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* Subtle dot-grid background for hero */
+    .hero-grid-dark {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html:not(.dark) .hero-grid-dark {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Subtle radial ambient glow behind hero */
+    .hero-glow {
+      background: radial-gradient(60% 50% at 50% 0%, rgba(16, 185, 129, 0.12) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 100%);
+    }
+    html:not(.dark) .hero-glow {
+      background: radial-gradient(60% 50% at 50% 0%, rgba(16, 185, 129, 0.10) 0%, rgba(56, 189, 248, 0.07) 45%, transparent 100%);
+    }
+
+    /* Smooth reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated progress bars in benchmarks */
+    .bench-bar {
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Expandable details drawer */
+    .arch-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .arch-drawer.open {
+      grid-template-rows: 1fr;
+    }
+    .arch-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Active nav link styling */
+    .nav-link.active {
+      color: #10B981;
+    }
+    html:not(.dark) .nav-link.active {
+      color: #059669;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.5);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090D16] dark:text-[#F9FAFB] font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-400 transition-colors duration-200">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-[#090D16]/80 border-b border-slate-200/80 dark:border-[#1F2937]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-sky-500 text-[#090D16] font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          AK
+        </span>
+        <span class="font-mono font-semibold text-sm tracking-tight text-slate-900 dark:text-[#F9FAFB]">
+          anilkr09
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] rounded-lg transition-colors">Projects</a>
+        <a href="#benchmarks" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] rounded-lg transition-colors">Benchmarks</a>
+        <a href="#experience" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] rounded-lg transition-colors">Experience</a>
+        <a href="#opensource" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] rounded-lg transition-colors">Open Source</a>
+        <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] rounded-lg transition-colors">Skills</a>
+        <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] rounded-lg transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Availability Badge, Theme Toggle, Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <!-- Availability Status Badge -->
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/15 transition-colors">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          Open to Roles
+        </a>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark/Light Theme" class="p-2.5 rounded-lg border border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] text-slate-700 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-lg border border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#111827] text-slate-700 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-[#1F2937] bg-white dark:bg-[#090D16] px-4 py-4 space-y-1">
+      <div class="pb-2 mb-2 border-b border-slate-200 dark:border-[#1F2937] flex items-center justify-between">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Open to Roles • Immediate Join
+        </span>
+      </div>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#111827]">Projects</a>
+      <a href="#benchmarks" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#111827]">Benchmarks</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#111827]">Experience</a>
+      <a href="#opensource" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#111827]">Open Source & Writing</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#111827]">Skills</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#111827]">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-[#1F2937] hero-grid-dark">
+      <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 sm:pt-24 sm:pb-20">
+        <!-- Eyebrow Tag -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-[#1F2937] text-slate-700 dark:text-[#9CA3AF] mb-6 shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          Bengaluru, India &bull; Available Immediately
+        </div>
+
+        <!-- Headline & Role -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-[#F9FAFB] leading-[1.1]">
+          Anil Kumar
+        </h1>
+        <p class="mt-3 text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-200">
+          AI Engineer &amp; Full-Stack Software Engineer
+        </p>
+        <p class="mt-2 font-mono text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 tracking-tight">
+          LLM Fine-Tuning &bull; Production RAG &bull; Agentic AI &bull; Distributed Java/Spring Systems
+        </p>
+
+        <!-- Concise Bio -->
+        <p class="mt-6 max-w-3xl text-base sm:text-lg text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+          Nearly 2 years of enterprise backend engineering experience at <span class="text-slate-900 dark:text-[#F9FAFB] font-medium">Blue Yonder</span> building high-scale Java/Spring Boot microservices (50M+ shipment records, 150GB+ Azure Blob ETL observability, ELK), combined with hands-on production <span class="text-slate-900 dark:text-[#F9FAFB] font-medium">LLM systems</span>—hybrid RAG pipelines, LoRA fine-tuning, LangGraph tool-calling agents, and distributed real-time messaging architectures.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-[#090D16] shadow-glow-emerald transition-all">
+            Explore Projects
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <a data-link="githubProfile" href="https://github.com/anilkr09" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+
+          <a data-link="linkedin" href="https://linkedin.com/in/anil-kumar09" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
+            <svg class="w-4 h-4 text-sky-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+
+          <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-emerald-500/50 transition-colors">
+            <svg class="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copy Email
+          </button>
+        </div>
+
+        <!-- Hero KPI Metrics Strip (4 clean mono stat cards) -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-[#1F2937] hover:border-emerald-500/40 transition-colors">
+            <div class="font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400">99.0% / 94.4%</div>
+            <div class="mt-1 text-xs font-medium text-slate-600 dark:text-[#9CA3AF]">RAG Recall@30 &amp; Hit@8</div>
+            <div class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-500">559 evaluated queries</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-[#1F2937] hover:border-sky-500/40 transition-colors">
+            <div class="font-mono text-2xl font-bold text-sky-600 dark:text-sky-400">4.8s p95</div>
+            <div class="mt-1 text-xs font-medium text-slate-600 dark:text-[#9CA3AF]">Live GCP CPU Latency</div>
+            <div class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-500">Down from 23.0s (4.2&times; AMX)</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-[#1F2937] hover:border-emerald-500/40 transition-colors">
+            <div class="font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400">89.70</div>
+            <div class="mt-1 text-xs font-medium text-slate-600 dark:text-[#9CA3AF]">CORD Extraction Score</div>
+            <div class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-500">Qwen3.5-2B LoRA vs Sonnet 5.5 (89.55)</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-[#1F2937] hover:border-sky-500/40 transition-colors">
+            <div class="font-mono text-2xl font-bold text-sky-600 dark:text-sky-400">50M+</div>
+            <div class="mt-1 text-xs font-medium text-slate-600 dark:text-[#9CA3AF]">Enterprise Shipment Records</div>
+            <div class="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-500">Blue Yonder TMS Archive APIs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-20 border-b border-slate-200/80 dark:border-[#1F2937] scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">01 / Engineering Work</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-[#F9FAFB]">Featured Projects</h2>
+            <p class="mt-2 text-slate-600 dark:text-[#9CA3AF] max-w-2xl">
+              Production-grade LLM systems, fine-tuning pipelines, agentic workflows, and distributed backend architectures.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter -->
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] self-start md:self-auto" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="project-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all bg-white dark:bg-[#1F2937] text-slate-900 dark:text-[#F9FAFB] shadow-sm">
+              All (5)
+            </button>
+            <button type="button" data-filter="ai" class="project-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB]">
+              AI &amp; LLMs (3)
+            </button>
+            <button type="button" data-filter="backend" class="project-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB]">
+              Backend &amp; Full-Stack (2)
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- PROJECT 1: Enterprise Knowledge Base & Slack RAG Assistant -->
+          <article data-category="ai" class="project-card lg:col-span-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 sm:p-7 hover:border-emerald-500/40 transition-all shadow-sm reveal">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">AI &amp; LLMs</span>
+                  <span class="font-mono text-xs text-slate-500 dark:text-[#9CA3AF]">Apr 2026 &ndash; Present</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F9FAFB]">
+                  Enterprise Knowledge Base &amp; Slack RAG Assistant
+                </h3>
+              </div>
+
+              <!-- Links -->
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a data-link="ragRepo" href="https://github.com/anilkr09/slack-drive-rag" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-emerald-500/50 transition-colors">
+                  GitHub &nearr;
+                </a>
+                <a data-link="mediumArticle" href="https://medium.com/@anilmnnit20/cutting-rag-latency-from-23-s-to-4-8-s-on-cpus-with-no-gpu-6ae81639984e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-sky-500/10 border border-sky-500/25 text-sky-700 dark:text-sky-400 hover:bg-sky-500/20 transition-colors">
+                  Medium Write-up &nearr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Key Metric Highlights -->
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">99.0% Recall@30</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">94.4% Hit@8</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">98.8% Faithfulness (1.89/2)</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">p95: 23.0s &rarr; 4.8s (4.2&times; AMX)</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">100% Refusal Accuracy</span>
+            </div>
+
+            <!-- Bullets -->
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed list-disc pl-5 marker:text-emerald-500">
+              <li>Architected an async Python document ingestion service (PostgreSQL/pgvector, Docling) syncing <strong class="text-slate-900 dark:text-[#F9FAFB]">1,471 multi-format files (22,483 chunks)</strong> via the Google Drive Changes API, with incremental hash deduplication, advisory locks, ACL capture, and LLM owner classification.</li>
+              <li>Engineered a hybrid retrieval pipeline (<strong class="text-slate-900 dark:text-[#F9FAFB]">pgvector HNSW + identifier-first PostgreSQL FTS</strong>, SQL owner filtering, RRF, and cross-encoder reranking), achieving 99.0% Recall@30, 94.4% Hit@8, and 98.8% LLM-judged faithfulness across 559 evaluated queries.</li>
+              <li>Built an async Slack Bolt service with thread-context rewriting, grounded citations, and strict refusals (<strong class="text-slate-900 dark:text-[#F9FAFB]">0 unmapped citations</strong>), instrumented with OTLP Langfuse tracing for per-stage latency, token, and cost visibility.</li>
+              <li>Cut live GCP latency (<strong class="text-slate-900 dark:text-[#F9FAFB]">p50: 13.7s &rarr; 3.1s, p95: 23.0s &rarr; 4.8s</strong> on initial corpus; 4.4s p50 at full scale) via bf16 Qwen3-0.6B inference on Intel AMX CPUs (4.2&times; reranker speedup), startup warmup, and reranker budget tuning.</li>
+            </ul>
+
+            <!-- Tech Stack Pills -->
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Python</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">PostgreSQL (pgvector)</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Docling</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Hybrid Search (RRF)</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Qwen3-0.6B (bf16/AMX)</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Slack Bolt</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">GCP</span>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Langfuse OTLP</span>
+            </div>
+
+            <!-- Expandable Architecture Drawer -->
+            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-[#1F2937]">
+              <button type="button" onclick="toggleArchDrawer(this)" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Architecture &amp; System Flow</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="arch-drawer mt-3">
+                <div class="arch-drawer-inner">
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] space-y-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Pipeline Flow</div>
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                      <span class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-slate-200">Drive Changes API</span>
+                      <span class="text-emerald-500">&rarr;</span>
+                      <span class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-slate-200">Docling &amp; Dedup</span>
+                      <span class="text-emerald-500">&rarr;</span>
+                      <span class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-slate-200">pgvector HNSW + FTS</span>
+                      <span class="text-emerald-500">&rarr;</span>
+                      <span class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-slate-200">RRF + Cross-Encoder</span>
+                      <span class="text-emerald-500">&rarr;</span>
+                      <span class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-slate-200">Slack Bolt + Langfuse</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                      PostgreSQL advisory locks prevent concurrent re-indexing races during incremental Drive syncs. Retrieval fuses dense HNSW vectors with identifier-aware full-text search via Reciprocal Rank Fusion before bf16 Intel AMX reranking.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Fine-tuning Qwen3.5-2B for Structured Receipt Extraction -->
+          <article data-category="ai" class="project-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 hover:border-emerald-500/40 transition-all shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">AI &amp; LLMs</span>
+                    <span class="font-mono text-xs text-slate-500 dark:text-[#9CA3AF]">Nov 2026 &ndash; Dec 2026</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#F9FAFB]">
+                    Fine-tuning Qwen3.5-2B for Structured Receipt Extraction
+                  </h3>
+                </div>
+              </div>
+
+              <!-- Links -->
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a data-link="qwenRepo" href="https://github.com/anilkr09?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-emerald-500/50 transition-colors">
+                  GitHub &nearr;
+                </a>
+                <a data-link="qwenHuggingFace" href="https://github.com/anilkr09?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-medium bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 transition-colors">
+                  Hugging Face &nearr;
+                </a>
+              </div>
+
+              <!-- Metric Badges -->
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">89.70 Selection Score</span>
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">99.33% Valid JSON</span>
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">+33.7 pts vs 3-shot</span>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed list-disc pl-5 marker:text-emerald-500">
+                <li>Fine-tuned <strong class="text-slate-900 dark:text-[#F9FAFB]">Qwen3.5-2B</strong> using LoRA (r=16, &alpha;=16) on 800 CORD receipt OCR samples with schema normalization, answer-only loss, and reproducible 3-seed runs.</li>
+                <li>Achieved <strong class="text-slate-900 dark:text-[#F9FAFB]">97.02 header F1, 82.30 item F1</strong>, and 99.33% valid JSON on a 100-receipt held-out test set.</li>
+                <li>Matched zero-shot <strong class="text-slate-900 dark:text-[#F9FAFB]">Claude Sonnet 5.5 (89.55)</strong> and approached zero-shot <strong class="text-slate-900 dark:text-[#F9FAFB]">Gemini 4 Argon (91.61)</strong> with a 2B parameter model.</li>
+              </ul>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">PyTorch</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Transformers</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Unsloth</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">PEFT / LoRA</span>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-[#1F2937]">
+              <button type="button" onclick="toggleArchDrawer(this)" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Architecture &amp; Training Details</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="arch-drawer mt-3">
+                <div class="arch-drawer-inner">
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] space-y-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
+                    <div class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">CORD OCR &rarr; Schema Normalization &rarr; Answer-Only Loss LoRA (r=16, &alpha;=16) &rarr; 3-Seed Eval</div>
+                    <p>Masking prompt tokens during loss computation focuses adapter capacity exclusively on strict JSON syntax and line-item field alignment, eliminating structural drift.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Customer Support Agent -->
+          <article data-category="ai" class="project-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 hover:border-emerald-500/40 transition-all shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">AI &amp; LLMs</span>
+                    <span class="font-mono text-xs text-slate-500 dark:text-[#9CA3AF]">2026</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#F9FAFB]">
+                    Customer Support Agent
+                  </h3>
+                </div>
+                <a data-link="supportAgentRepo" href="https://github.com/anilkr09?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-emerald-500/50 transition-colors shrink-0">
+                  GitHub &nearr;
+                </a>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">5 Production Tools</span>
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Deterministic Policy Guardrails</span>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed list-disc pl-5 marker:text-emerald-500">
+                <li>Built a <strong class="text-slate-900 dark:text-[#F9FAFB]">LangGraph tool-calling agent</strong> with five tools for order lookup, policy validation, refunds, order modifications, and human escalation.</li>
+                <li>Implemented <strong class="text-slate-900 dark:text-[#F9FAFB]">deterministic policy enforcement</strong> inside database write tools so business rules cannot be bypassed by prompt injection or model hallucination.</li>
+                <li>Engineered fault-tolerant execution, human-in-the-loop approval workflows, and scenario-based evaluation with independent database-state verification.</li>
+              </ul>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Python</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">LangGraph</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">LangChain</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">FastAPI</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">PostgreSQL</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Langfuse</span>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-[#1F2937]">
+              <button type="button" onclick="toggleArchDrawer(this)" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Architecture &amp; Safety Flow</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="arch-drawer mt-3">
+                <div class="arch-drawer-inner">
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] space-y-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
+                    <div class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">FastAPI &rarr; LangGraph State Machine &rarr; Deterministic DB Write Tools &rarr; Approval / Escalation &rarr; DB-State Eval</div>
+                    <p>Every state-mutating tool validates eligibility against PostgreSQL directly before committing, and end-to-end evals assert final DB state rather than just LLM text output.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: Distributed Real-Time Messaging System -->
+          <article data-category="backend" class="project-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 hover:border-sky-500/40 transition-all shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">Backend &amp; Full-Stack</span>
+                    <span class="font-mono text-xs text-slate-500 dark:text-[#9CA3AF]">Jan 2025 &ndash; Aug 2025</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#F9FAFB]">
+                    Distributed Real-Time Messaging System
+                  </h3>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a data-link="messagingRepo" href="https://github.com/anilkr09?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-slate-800 dark:text-[#F9FAFB] hover:border-sky-500/50 transition-colors">
+                  GitHub &nearr;
+                </a>
+                <a data-link="messagingDemo" href="https://github.com/anilkr09?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-medium bg-sky-500/10 border border-sky-500/25 text-sky-700 dark:text-sky-400 hover:bg-sky-500/20 transition-colors">
+                  Live Demo &nearr;
+                </a>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">-90% Presence DB Writes</span>
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Idempotent Kafka Consumers</span>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed list-disc pl-5 marker:text-sky-500">
+                <li>Built a real-time messaging platform with <strong class="text-slate-900 dark:text-[#F9FAFB]">STOMP over WebSockets</strong> for instant chat, friend sync, and live presence.</li>
+                <li>Engineered a <strong class="text-slate-900 dark:text-[#F9FAFB]">Kafka Message Persistence Service</strong> with idempotent consumers to decouple delivery and prevent data loss.</li>
+                <li>Buffered heartbeats in <strong class="text-slate-900 dark:text-[#F9FAFB]">Redis</strong>, flushing only on status transitions to cut presence DB writes by 90%, paired with a React/TypeScript frontend, Docker, and Jenkins CI/CD.</li>
+              </ul>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Java / Spring Boot</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">WebSockets (STOMP)</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Apache Kafka</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Redis</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">React / TypeScript</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Docker &amp; Jenkins</span>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-[#1F2937]">
+              <button type="button" onclick="toggleArchDrawer(this)" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Architecture &amp; Event Flow</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="arch-drawer mt-3">
+                <div class="arch-drawer-inner">
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] space-y-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
+                    <div class="font-mono text-[11px] text-sky-600 dark:text-sky-400">React/Redux Client &harr; Spring WebSocket Gateway &rarr; Kafka Topic &rarr; Idempotent Persistence Consumer &amp; Redis Presence</div>
+                    <p>Decoupling real-time fanout from durable storage keeps chat latency low while Redis TTL heartbeats absorb high-frequency presence pings.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 5: Easy Fill — Chrome Extension -->
+          <article data-category="backend" class="project-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 hover:border-sky-500/40 transition-all shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">Backend &amp; Full-Stack</span>
+                    <span class="font-mono text-xs text-slate-500 dark:text-[#9CA3AF]">Published 2024</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#F9FAFB]">
+                    Easy Fill &mdash; Chrome Extension
+                  </h3>
+                </div>
+                <a data-link="easyFillStore" href="https://chromewebstore.google.com/detail/easy-fill/eadgghbabhmfbmpfednhihdidnlfdlgb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono font-medium bg-sky-500/10 border border-sky-500/25 text-sky-700 dark:text-sky-400 hover:bg-sky-500/20 transition-colors shrink-0">
+                  Chrome Web Store &nearr;
+                </a>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">160+ Active Users</span>
+                <span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">Zero Data Collection</span>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed list-disc pl-5 marker:text-sky-500">
+                <li>Built and published on the Chrome Web Store with <strong class="text-slate-900 dark:text-[#F9FAFB]">160+ active users</strong> (188+ installs).</li>
+                <li>Provides a quick one-click form-filling widget and in-browser text/cover-letter draft manager for job applications and repetitive web forms.</li>
+                <li>Designed with a privacy-first local storage architecture ensuring zero external telemetry or data collection.</li>
+              </ul>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">JavaScript</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">Chrome Extensions API</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-[#090D16] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1F2937]">HTML / CSS</span>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-[#1F2937]">
+              <button type="button" onclick="toggleArchDrawer(this)" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                <span>Architecture &amp; Privacy Details</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="arch-drawer mt-3">
+                <div class="arch-drawer-inner">
+                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] space-y-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
+                    <div class="font-mono text-[11px] text-sky-600 dark:text-sky-400">Chrome Storage Local &rarr; Content Script Injection &rarr; One-Click Clipboard / Form Fill</div>
+                    <p>Runs entirely client-side using Manifest V3 APIs with zero backend dependencies.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARKS & EVALUATION SHOWCASE ==================== -->
+    <section id="benchmarks" class="py-20 border-b border-slate-200/80 dark:border-[#1F2937] scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">02 / Quantitative Rigor</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-[#F9FAFB]">Benchmarks &amp; Evaluation</h2>
+          <p class="mt-2 text-slate-600 dark:text-[#9CA3AF] max-w-2xl">
+            Measured latency optimizations on CPU-only cloud infrastructure and held-out test set evaluations for fine-tuned models.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="benchmarks-container">
+
+          <!-- Panel A: RAG CPU Latency Optimization -->
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 sm:p-7 shadow-sm reveal">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">RAG CPU Latency Optimization</h3>
+                <p class="text-xs font-mono text-slate-500 dark:text-[#9CA3AF] mt-0.5">GCP Intel AMX CPUs &bull; bf16 Qwen3-0.6B Reranker (No GPU)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">4.2&times; Speedup</span>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Initial Corpus p50 -->
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300 font-medium">Initial Corpus p50</span>
+                  <span>
+                    <span class="text-slate-400 line-through mr-1.5">13.7s</span>
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">3.1s (-77%)</span>
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                    <div class="bench-bar h-full rounded-full bg-slate-400/50 dark:bg-slate-600" data-width="60%"></div>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                    <div class="bench-bar h-full rounded-full bg-emerald-500" data-width="13.5%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Initial Corpus p95 -->
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300 font-medium">Initial Corpus p95</span>
+                  <span>
+                    <span class="text-slate-400 line-through mr-1.5">23.0s</span>
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">4.8s (-79%)</span>
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                    <div class="bench-bar h-full rounded-full bg-slate-400/50 dark:bg-slate-600" data-width="100%"></div>
+                  </div>
+                  <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                    <div class="bench-bar h-full rounded-full bg-emerald-500" data-width="21%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Full Scale p50 -->
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-slate-700 dark:text-slate-300 font-medium">Full Scale p50 (22,483 chunks)</span>
+                  <span class="text-sky-600 dark:text-sky-400 font-bold">4.4s (84% &le; 6s)</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                  <div class="bench-bar h-full rounded-full bg-sky-400" data-width="19%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Retrieval & Faithfulness Grid -->
+            <div class="mt-7 pt-5 border-t border-slate-200 dark:border-[#1F2937] grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-center">
+                <div class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">99.0%</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Recall@30</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-center">
+                <div class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">94.4%</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Hit@8</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-center">
+                <div class="font-mono text-base font-bold text-sky-600 dark:text-sky-400">98.8%</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Faithfulness</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] text-center">
+                <div class="font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">100%</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Refusal Acc.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel B: CORD Receipt Extraction Test Set Benchmark -->
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 sm:p-7 shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">CORD Receipt Extraction Benchmark</h3>
+                  <p class="text-xs font-mono text-slate-500 dark:text-[#9CA3AF] mt-0.5">Held-Out Test Set (100 Receipts) &bull; Selection Score</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">2B Model</span>
+              </div>
+
+              <div class="space-y-5">
+                <!-- Gemini 4 Argon -->
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-slate-600 dark:text-slate-300">Zero-shot Gemini 4 Argon</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">91.61</span>
+                  </div>
+                  <div class="h-3.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                    <div class="bench-bar h-full rounded-full bg-slate-400 dark:bg-slate-600" data-width="91.61%"></div>
+                  </div>
+                </div>
+
+                <!-- Fine-tuned Qwen3.5-2B LoRA (Highlighted) -->
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-emerald-700 dark:text-emerald-400 font-bold">Fine-tuned Qwen3.5-2B LoRA (Ours)</span>
+                    <span class="text-emerald-700 dark:text-emerald-400 font-bold">89.70</span>
+                  </div>
+                  <div class="h-3.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden ring-1 ring-emerald-500/40">
+                    <div class="bench-bar h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" data-width="89.70%"></div>
+                  </div>
+                </div>
+
+                <!-- Claude Sonnet 5.5 -->
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-slate-600 dark:text-slate-300">Zero-shot Claude Sonnet 5.5</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">89.55</span>
+                  </div>
+                  <div class="h-3.5 w-full rounded-full bg-slate-100 dark:bg-[#090D16] overflow-hidden">
+                    <div class="bench-bar h-full rounded-full bg-sky-500/70" data-width="89.55%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Breakdown Badges -->
+            <div class="mt-7 pt-5 border-t border-slate-200 dark:border-[#1F2937] grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937]">
+                <div class="font-mono text-sm font-bold text-slate-900 dark:text-[#F9FAFB]">97.02 Header F1</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">82.30 Item F1</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937]">
+                <div class="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">99.33% Valid JSON</div>
+                <div class="text-[11px] font-mono text-slate-500 mt-0.5">+33.7 Val Gain vs 3-shot</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION TIMELINE ==================== -->
+    <section id="experience" class="py-20 border-b border-slate-200/80 dark:border-[#1F2937] scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">03 / Career Track</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-[#F9FAFB]">Experience &amp; Education</h2>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative pl-6 sm:pl-8 border-l border-slate-200 dark:border-[#1F2937] space-y-8">
+
+          <!-- Role 1: Independent Engineering & Projects -->
+          <div class="relative reveal">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-[#090D16]"></span>
+            <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">Independent Engineering &amp; Projects (Career Break)</h3>
+                  <p class="text-sm text-emerald-700 dark:text-emerald-400 font-medium">AI Systems &amp; Distributed Architecture &bull; Bengaluru, India</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 self-start sm:self-auto">
+                  May 2024 &ndash; Nov 2026
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                Took a planned career break focused on building and deploying production RAG systems, LoRA LLM fine-tuning pipelines, LangGraph tool-calling agents, and distributed real-time messaging architectures. <strong class="text-slate-900 dark:text-[#F9FAFB]">Available to join immediately.</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- Role 2: Software Engineer I — Blue Yonder -->
+          <div class="relative reveal">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-sky-500 ring-4 ring-slate-50 dark:ring-[#090D16]"></span>
+            <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">Software Engineer I</h3>
+                  <p class="text-sm text-sky-700 dark:text-sky-400 font-medium">Blue Yonder &bull; Hyderabad, India</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-[#090D16] text-slate-600 dark:text-[#9CA3AF] border border-slate-200 dark:border-[#1F2937] self-start sm:self-auto">
+                  Jul 2022 &ndash; May 2024
+                </span>
+              </div>
+              <ul class="mt-4 space-y-2 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed list-disc pl-5 marker:text-sky-500">
+                <li>Built RESTful APIs for the Archive Service in a microservices-based Transportation Management System (Java, Spring Boot, JPA, SQL Server), serving paginated search and streaming exports over <strong class="text-slate-900 dark:text-[#F9FAFB]">50M+ historical shipment records</strong>.</li>
+                <li>Engineered production observability—structured logging, custom pipeline metrics, and automated failure alerting—for a TMS archiving ETL pipeline managing <strong class="text-slate-900 dark:text-[#F9FAFB]">150GB+ of historical shipment data</strong> in Azure Blob, cutting incident detection time from hours to minutes.</li>
+                <li>Designed and optimized <strong class="text-slate-900 dark:text-[#F9FAFB]">Elasticsearch DSL queries</strong> and ELK monitoring dashboards ingesting thousands of log records per hour for real-time error detection.</li>
+                <li>Root-caused and resolved <strong class="text-slate-900 dark:text-[#F9FAFB]">10+ critical production defects</strong> reported by enterprise clients across core TMS services, preventing SLA breaches.</li>
+                <li>Raised test coverage on owned modules to <strong class="text-slate-900 dark:text-[#F9FAFB]">85%</strong> with JUnit and Mockito.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3: Software Engineer Intern — Blue Yonder -->
+          <div class="relative reveal">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-[#090D16]"></span>
+            <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">Software Engineer Intern</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 font-medium">Blue Yonder &bull; Hyderabad, India</p>
+                </div>
+                <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-[#090D16] text-slate-600 dark:text-[#9CA3AF] border border-slate-200 dark:border-[#1F2937] self-start sm:self-auto">
+                  Jan 2022 &ndash; Jun 2022
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                Owned end-to-end UI test automation—including test planning, script development, and execution—across multiple enterprise application screens using WebDriverIO, Cucumber, and JavaScript.
+              </p>
+            </div>
+          </div>
+
+          <!-- Education Card -->
+          <div class="relative reveal">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-slate-50 dark:ring-[#090D16]"></span>
+            <div class="rounded-2xl bg-gradient-to-br from-white to-slate-50 dark:from-[#111827] dark:to-[#0d1424] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Education</span>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB] mt-0.5">Master of Computer Applications (MCA)</h3>
+                  <p class="text-sm text-slate-600 dark:text-[#9CA3AF]">Motilal Nehru National Institute of Technology (MNNIT) Allahabad</p>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                  <span class="font-mono text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">GPA: 8.21</span>
+                  <span class="font-mono text-xs px-3 py-1 rounded-full bg-slate-100 dark:bg-[#090D16] text-slate-600 dark:text-[#9CA3AF] border border-slate-200 dark:border-[#1F2937]">2022</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPEN SOURCE, WRITING & ACHIEVEMENTS ==================== -->
+    <section id="opensource" class="py-20 border-b border-slate-200/80 dark:border-[#1F2937] scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <span class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">04 / Community &amp; Proof</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-[#F9FAFB]">Open Source, Writing &amp; Milestones</h2>
+        </div>
+
+        <!-- 3-Column Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Card 1: Open Source Contributions -->
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500 mb-4">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">Open Source Contributions</h3>
+
+              <div class="mt-4 space-y-4">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-bold text-slate-900 dark:text-[#F9FAFB]">crewAI</span>
+                    <a data-link="crewaiChangelog" href="https://docs.crewai.com/v1.15.52/en/changelog" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline">Changelog &nearr;</a>
+                  </div>
+                  <p class="mt-1.5 text-xs text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                    Recognized contributor in official v1.15.x release changelogs for CLI, RAG, and flow bug fixes.
+                  </p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs font-bold text-slate-900 dark:text-[#F9FAFB]">NousResearch/hermes-agent</span>
+                    <a data-link="hermesIssue" href="https://github.com/NousResearch/hermes-agent/issues/157071" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] text-sky-600 dark:text-sky-400 hover:underline">Issue / PR &nearr;</a>
+                  </div>
+                  <p class="mt-1.5 text-xs text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                    Contributed bug fixes and PRs around native Codex compaction and bot profile routing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Technical Writing -->
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-500 mb-4">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">Technical Writing</h3>
+              <span class="inline-block mt-3 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">Medium &bull; Dec 2026</span>
+              <h4 class="mt-3 text-base font-bold text-slate-900 dark:text-[#F9FAFB] leading-snug">
+                &ldquo;Cutting RAG latency from 23 s to 4.8 s on CPUs, with no GPU&rdquo;
+              </h4>
+              <p class="mt-2.5 text-xs text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                Deep-dive into profiling live GCP RAG pipelines, leveraging Intel AMX bf16 instructions for 4.2&times; cross-encoder speedup, startup warmup, and reranker budget tuning without sacrificing Hit@8.
+              </p>
+            </div>
+            <div class="mt-6">
+              <a data-link="mediumArticle" href="https://medium.com/@anilmnnit20/cutting-rag-latency-from-23-s-to-4-8-s-on-cpus-with-no-gpu-6ae81639984e" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 dark:bg-[#090D16] text-white dark:text-sky-400 border border-slate-800 dark:border-sky-500/30 hover:bg-slate-800 dark:hover:bg-sky-500/10 transition-colors">
+                Read Full Article on Medium &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Credentials & Milestones -->
+          <div class="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-6 shadow-sm flex flex-col justify-between reveal">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 mb-4">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-[#F9FAFB]">Credentials &amp; Milestones</h3>
+
+              <ul class="mt-4 space-y-3.5 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-[#F9FAFB]">AWS Certified Cloud Practitioner</div>
+                    <div class="font-mono text-xs text-slate-500">Amazon Web Services &bull; 2024</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-[#F9FAFB]">500+ DSA Problems Solved</div>
+                    <div class="font-mono text-xs text-slate-500">LeetCode &bull; Algorithms &amp; Data Structures</div>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                  <div>
+                    <div class="font-semibold text-slate-900 dark:text-[#F9FAFB]">Easy Fill Chrome Extension</div>
+                    <div class="font-mono text-xs text-slate-500">
+                      160+ active users &bull;
+                      <a data-link="easyFillStore" href="https://chromewebstore.google.com/detail/easy-fill/eadgghbabhmfbmpfednhihdidnlfdlgb" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">Store &nearr;</a>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS MATRIX ==================== -->
+    <section id="skills" class="py-20 border-b border-slate-200/80 dark:border-[#1F2937] scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">05 / Capabilities</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-[#F9FAFB]">Technical Skills Matrix</h2>
+          </div>
+
+          <!-- Skill Filter Buttons -->
+          <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-200/70 dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] self-start md:self-auto">
+            <button type="button" data-skill-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-[#1F2937] text-slate-900 dark:text-[#F9FAFB] shadow-sm transition-all">All</button>
+            <button type="button" data-skill-filter="aiml" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] transition-all">AI / ML</button>
+            <button type="button" data-skill-filter="backend" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] transition-all">Backend &amp; Cloud</button>
+            <button type="button" data-skill-filter="frontend" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F9FAFB] transition-all">Frontend &amp; QA</button>
+          </div>
+        </div>
+
+        <!-- Skill Groups Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- Languages -->
+          <div data-skill-group="aiml backend frontend" class="skill-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-5 reveal">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-3.5">Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Python</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Java</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">TypeScript</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">JavaScript</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">SQL</span>
+            </div>
+          </div>
+
+          <!-- ML & LLM Fine-tuning -->
+          <div data-skill-group="aiml" class="skill-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-5 reveal">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-3.5">ML &amp; LLM Fine-tuning</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">PyTorch</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Hugging Face Transformers</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">PEFT</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">LoRA</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Unsloth</span>
+            </div>
+          </div>
+
+          <!-- Generative AI & Agents -->
+          <div data-skill-group="aiml" class="skill-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-5 reveal">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-3.5">Generative AI &amp; Agents</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">RAG</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">LangChain</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">LangGraph</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Tool Calling</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Hybrid Search</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">RRF</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Reranking</span>
+            </div>
+          </div>
+
+          <!-- AI Infra & Observability -->
+          <div data-skill-group="aiml backend" class="skill-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-5 reveal">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-3.5">AI Infra &amp; Observability</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">PostgreSQL</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">pgvector</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Elasticsearch</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Langfuse</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">OpenTelemetry</span>
+            </div>
+          </div>
+
+          <!-- Backend & Architecture -->
+          <div data-skill-group="backend" class="skill-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-5 reveal">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-3.5">Backend &amp; Architecture</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Spring Boot</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Spring Security</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Hibernate/JPA</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">FastAPI</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Apache Kafka</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Redis</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">WebSockets (STOMP)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Microservices</span>
+            </div>
+          </div>
+
+          <!-- Cloud, DevOps, Frontend & QA -->
+          <div data-skill-group="backend frontend" class="skill-card rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-5 reveal">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-3.5">Cloud, DevOps, Frontend &amp; QA</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">GCP</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Azure</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Docker</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Jenkins CI/CD</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">React.js</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">Redux Toolkit</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">React Query</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">JUnit / Mockito</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-[#090D16] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-[#1F2937]">WebDriverIO</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1F2937] p-8 sm:p-12 shadow-sm reveal">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">06 / Get In Touch</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-[#F9FAFB]">
+              Looking for an AI Engineer or Backend/Full-Stack SDE? Let&rsquo;s talk.
+            </h2>
+            <p class="mt-3 text-slate-600 dark:text-[#9CA3AF]">
+              Based in Bengaluru, India and available to join immediately. Reach out directly via email, phone, or LinkedIn.
+            </p>
+          </div>
+
+          <!-- Interactive Contact Cards -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Email Card -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] hover:border-emerald-500/40 transition-colors flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Email</div>
+                <a href="mailto:anilmnnit20@gmail.com" class="mt-1 block text-sm font-mono font-semibold text-slate-900 dark:text-[#F9FAFB] break-all hover:text-emerald-500 transition-colors">
+                  anilmnnit20@gmail.com
+                </a>
+              </div>
+              <button type="button" onclick="copyEmail()" class="self-start inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
+                Copy address
+              </button>
+            </div>
+
+            <!-- Phone Card -->
+            <a href="tel:+919982116033" class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] hover:border-sky-500/40 transition-colors flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Phone</div>
+                <div class="mt-1 text-sm font-mono font-semibold text-slate-900 dark:text-[#F9FAFB]">+91 99821 16033</div>
+              </div>
+              <span class="text-xs font-mono font-medium text-sky-600 dark:text-sky-400">Call / WhatsApp &nearr;</span>
+            </a>
+
+            <!-- GitHub Card -->
+            <a data-link="githubProfile" href="https://github.com/anilkr09" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] hover:border-emerald-500/40 transition-colors flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">GitHub</div>
+                <div class="mt-1 text-sm font-mono font-semibold text-slate-900 dark:text-[#F9FAFB]">github.com/anilkr09</div>
+              </div>
+              <span class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400">View Repositories &nearr;</span>
+            </a>
+
+            <!-- LinkedIn Card -->
+            <a data-link="linkedin" href="https://linkedin.com/in/anil-kumar09" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-[#090D16] border border-slate-200 dark:border-[#1F2937] hover:border-sky-500/40 transition-colors flex flex-col justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">LinkedIn</div>
+                <div class="mt-1 text-sm font-mono font-semibold text-slate-900 dark:text-[#F9FAFB]">in/anil-kumar09</div>
+              </div>
+              <span class="text-xs font-mono font-medium text-sky-600 dark:text-sky-400">Connect &nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 dark:border-[#1F2937] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-[#9CA3AF]">
+      <div>&copy; 2026 Anil Kumar. Built with precision in Bengaluru, India.</div>
+      <a href="#top" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1F2937] hover:text-slate-900 dark:hover:text-[#F9FAFB] transition-colors">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-[#111827] text-white border border-emerald-500/40 shadow-lg font-mono text-xs">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Email copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * PORTFOLIO_LINKS
+     * Centralized URL registry so you can easily update any repository,
+     * Hugging Face model, or Live Demo link in one place.
+     */
+    const PORTFOLIO_LINKS = {
+      // Verified Profile & Contact Links
+      githubProfile: 'https://github.com/anilkr09',
+      linkedin: 'https://linkedin.com/in/anil-kumar09',
+      email: 'anilmnnit20@gmail.com',
+      phone: '+919982116033',
+
+      // Verified Project, Writing & Open Source Links
+      ragRepo: 'https://github.com/anilkr09/slack-drive-rag',
+      mediumArticle: 'https://medium.com/@anilmnnit20/cutting-rag-latency-from-23-s-to-4-8-s-on-cpus-with-no-gpu-6ae81639984e',
+      easyFillStore: 'https://chromewebstore.google.com/detail/easy-fill/eadgghbabhmfbmpfednhihdidnlfdlgb',
+      crewaiChangelog: 'https://docs.crewai.com/v1.15.52/en/changelog',
+      hermesIssue: 'https://github.com/NousResearch/hermes-agent/issues/157071',
+
+      // Unindexed Repo / Demo Placeholders — swap with exact slugs when public
+      qwenRepo: 'https://github.com/anilkr09?tab=repositories',         // TODO: Replace with Qwen3.5-2B Fine-tuning GitHub URL
+      qwenHuggingFace: 'https://github.com/anilkr09?tab=repositories',  // TODO: Replace with Hugging Face Model URL
+      supportAgentRepo: 'https://github.com/anilkr09?tab=repositories', // TODO: Replace with Customer Support Agent GitHub URL
+      messagingRepo: 'https://github.com/anilkr09?tab=repositories',    // TODO: Replace with Distributed Messaging GitHub URL
+      messagingDemo: 'https://github.com/anilkr09?tab=repositories',    // TODO: Replace with Distributed Messaging Live Demo URL
+    };
+
+    // Hydrate all anchor tags using data-link attributes
+    function hydrateLinks() {
+      document.querySelectorAll('[data-link]').forEach((el) => {
+        const key = el.getAttribute('data-link');
+        if (key && PORTFOLIO_LINKS[key]) {
+          el.setAttribute('href', PORTFOLIO_LINKS[key]);
+        }
+      });
+    }
+
+    // Theme Toggle with localStorage persistence
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.classList.toggle('dark');
+        try {
+          localStorage.setItem('ak-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {
+          // Ignore storage errors in restricted contexts
+        }
+      });
+    }
+
+    // Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function setMobileMenu(open) {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      mobileMenu.classList.toggle('hidden', !open);
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+    }
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    // Toast Notification & Copy Email (iframe-safe fallback)
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyEmail() {
+      const email = PORTFOLIO_LINKS.email;
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(`Copied ${email} to clipboard`);
+      } catch (err) {
+        showToast(`Email: ${email}`);
+      }
+    }
+
+    // Expandable Architecture Drawers on Project Cards
+    function toggleArchDrawer(button) {
+      const drawer = button.nextElementSibling;
+      const icon = button.querySelector('svg');
+      if (!drawer) return;
+      const isOpen = drawer.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      if (icon) {
+        icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    // Project Category Filter
+    const projectFilterBtns = document.querySelectorAll('.project-filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    projectFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        projectFilterBtns.forEach((b) => {
+          b.classList.remove('bg-white', 'dark:bg-[#1F2937]', 'text-slate-900', 'dark:text-[#F9FAFB]', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-slate-600', 'dark:text-[#9CA3AF]', 'font-medium');
+        });
+        btn.classList.add('bg-white', 'dark:bg-[#1F2937]', 'text-slate-900', 'dark:text-[#F9FAFB]', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-slate-600', 'dark:text-[#9CA3AF]', 'font-medium');
+
+        projectCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const show = filter === 'all' || cat === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Technical Skills Filter
+    const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    skillFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-skill-filter');
+
+        skillFilterBtns.forEach((b) => {
+          b.classList.remove('bg-white', 'dark:bg-[#1F2937]', 'text-slate-900', 'dark:text-[#F9FAFB]', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-slate-600', 'dark:text-[#9CA3AF]', 'font-medium');
+        });
+        btn.classList.add('bg-white', 'dark:bg-[#1F2937]', 'text-slate-900', 'dark:text-[#F9FAFB]', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-slate-600', 'dark:text-[#9CA3AF]', 'font-medium');
+
+        skillCards.forEach((card) => {
+          const groups = (card.getAttribute('data-skill-group') || '').split(' ');
+          const show = filter === 'all' || groups.includes(filter);
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    // Scroll Reveal & Benchmark Bar Animation via IntersectionObserver
+    function initObservers() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const benchContainer = document.getElementById('benchmarks-container');
+        if (benchContainer) {
+          const benchObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  benchContainer.querySelectorAll('.bench-bar').forEach((bar) => {
+                    bar.style.width = bar.getAttribute('data-width') || '0%';
+                  });
+                  benchObserver.unobserve(benchContainer);
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+          benchObserver.observe(benchContainer);
+        }
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+        document.querySelectorAll('.bench-bar').forEach((bar) => {
+          bar.style.width = bar.getAttribute('data-width') || '0%';
+        });
+      }
+    }
+
+    // Scroll-Spy for Active Nav Link
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const updateActiveLink = () => {
+        let currentId = '';
+        const scrollPos = window.scrollY + 120;
+        sections.forEach((sec) => {
+          if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+        navLinks.forEach((link) => {
+          const href = link.getAttribute('href');
+          link.classList.toggle('active', href === `#${currentId}`);
+        });
+      };
+
+      window.addEventListener('scroll', updateActiveLink, { passive: true });
+      updateActiveLink();
+    }
+
+    // Initialize everything on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateLinks();
+      initObservers();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
